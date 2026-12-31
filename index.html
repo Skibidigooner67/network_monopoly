@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f6f3ea">
+<title>資訊網路大富翁 · 知識冒險</title>
+<link rel="icon" href="image/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="theme.css">
+</head>
+<body>
+<svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="i-network" viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="6" rx="2"/><path d="M12 8v5M4 17v-4h16v4"/><rect x="1" y="17" width="6" height="5" rx="1.5"/><rect x="9" y="17" width="6" height="5" rx="1.5"/><rect x="17" y="17" width="6" height="5" rx="1.5"/></symbol>
+  <symbol id="i-choice" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="19" rx="3"/><path d="m7 9 1 1 2-2m3 1h4M7 15l1 1 2-2m3 1h4"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="m12 2 2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5Z"/></symbol>
+  <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 22V3m0 0c5-5 9 5 15 0v11c-6 5-10-5-15 0"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
+  <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 0 1 6 0c0 2-3 2-3 5m0 3h.01"/></symbol>
+  <symbol id="i-expand" viewBox="0 0 24 24"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></symbol>
+  <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M7 3h10v6a5 5 0 0 1-10 0ZM7 5H3v3a4 4 0 0 0 5 4m9-7h4v3a4 4 0 0 1-5 4m-4 2v7m-5 0h10"/></symbol>
+</svg>
+<div id="introLayer" aria-hidden="true">
+  <div id="introTitle"><span class="intro-symbol">✦</span>資訊網路<br><em>大富翁</em><small>一場知識與運氣的冒險</small></div>
+</div>
+<main id="setup" inert>
+  <button id="setupBgmBtn" class="icon-btn setup-bgm-btn" type="button" aria-label="背景音樂開關" title="關閉背景音樂">🔊</button>
+  <div class="setup-art" aria-hidden="true">
+    <div class="art-label">LET’S CONNECT!</div><div class="art-route"></div>
+    <div class="art-node node-one"><svg class="icon"><use href="#i-network"/></svg></div>
+    <div class="art-node node-two"><svg class="icon"><use href="#i-choice"/></svg></div>
+    <div class="art-node node-three"><svg class="icon"><use href="#i-spark"/></svg></div>
+    <img class="art-player art-player-one" src="image/character/player1.png" alt="">
+    <img class="art-player art-player-two" src="image/character/player2.png" alt="">
+    <img class="art-player art-player-three" src="image/character/player3.png" alt="">
+    <span class="art-star">✦</span><span class="art-star small">✧</span>
+    <div class="art-caption">連結知識，走向勝利。</div>
+  </div>
+  <div class="setup-content">
+    <span class="eyebrow"><span class="status-dot"></span> KNOWLEDGE ADVENTURE</span>
+    <h1>資訊網路<br><span>大富翁<span class="title-star">✦</span></span></h1>
+    <p class="setup-description">轉動轉盤、挑戰知識、收集幸運。<br>和夥伴一起，踏上彩色的網路冒險！</p>
+    <div class="setup-choose"><h2>今天有幾位冒險家？</h2><span>1–5 位玩家</span></div>
+    <div id="countBtns" role="group" aria-label="選擇玩家人數"></div>
+    <p id="selectionHint">選擇人數，準備出發</p>
+    <button id="confirmBtn" class="main" disabled>開始冒險 <svg class="icon"><use href="#i-arrow"/></svg></button>
+    <div class="setup-notes"><span>20 格環遊地圖</span><span>30 秒答題挑戰</span><span>先繞完一圈獲勝</span></div>
+  </div>
+</main>
+<div id="board" hidden aria-label="20 格全螢幕遊戲地圖">
+  <main id="center">
+    <header class="center-header">
+      <div class="brand"><span class="brand-mark"><svg class="icon"><use href="#i-network"/></svg></span><h1>資訊網路<span>大富翁</span></h1></div>
+      <div class="toolbar">
+        <span id="roundBadge">第 1 輪</span>
+        <button id="helpBtn" class="icon-btn" type="button" aria-label="查看遊戲規則" title="遊戲規則"><svg class="icon"><use href="#i-help"/></svg></button>
+        <button id="fullscreenBtn" class="icon-btn" type="button" aria-label="進入全螢幕" title="全螢幕"><svg class="icon"><use href="#i-expand"/></svg></button>
+        <button id="bgmBtn" class="icon-btn" type="button" aria-label="背景音樂開關" title="關閉背景音樂">🔊</button>
+      </div>
+    </header>
+    <section class="score-section" aria-label="玩家進度與計分">
+      <div id="scoreboard"></div>
+    </section>
+    <section id="playArea">
+      <div class="wheel-panel">
+        <div id="wheelWrap"><div id="pointer"></div><div id="wheel"></div><div class="wheel-hub"><svg class="icon"><use href="#i-spark"/></svg></div></div>
+      </div>
+      <div class="action-panel">
+        <div id="turn" aria-live="polite"></div>
+        <div id="msg" role="status" aria-live="polite"></div>
+        <div id="doubleChoice" hidden>
+          <span class="double-emblem" aria-hidden="true">×2</span>
+          <h2>使用雙倍衝刺卡？</h2>
+          <p>本回合步數 × 2，下回合休息一次</p>
+          <div class="double-choice-buttons">
+            <button id="useDoubleBtn" class="main" type="button">使用（×2）</button>
+            <button id="declineDoubleBtn" class="secondary" type="button">放棄</button>
+          </div>
+        </div>
+        <button id="spinBtn" class="main">轉動轉盤 <svg class="icon"><use href="#i-arrow"/></svg></button>
+        <button id="againBtn" class="main" hidden>重新開始</button>
+      </div>
+      <div id="qbox" hidden aria-label="答題挑戰"></div>
+    </section>
+  </main>
+</div>
+<div id="fxLayer" aria-hidden="true"></div>
+<div id="clickFxLayer" aria-hidden="true"></div>
+<div id="cardLayer" hidden role="dialog" aria-modal="true" aria-labelledby="cardTitle">
+  <div id="cardTitle"></div>
+  <div id="cardStage"><div id="card"><div class="face back"></div><div class="face front"></div></div></div>
+  <div id="cardInfo"><div id="cardName"></div><div id="cardDesc"></div><div id="cardPrompt"></div></div>
+  <div id="targetBtns"></div>
+</div>
+<div id="cardFxBanner" hidden aria-live="polite">
+  <div class="cfx-flash" aria-hidden="true"></div>
+  <div class="cfx-card">
+    <span class="cfx-icon" id="cfxIcon" aria-hidden="true"></span>
+    <div class="cfx-body">
+      <div class="cfx-kicker" id="cfxKicker"></div>
+      <div class="cfx-title" id="cfxTitle"></div>
+      <div class="cfx-desc" id="cfxDesc"></div>
+    </div>
+    <div class="cfx-progress" aria-hidden="true"></div>
+  </div>
+</div>
+<div id="gameOverLayer" hidden role="dialog" aria-modal="true" aria-labelledby="gameOverHeading">
+  <div class="podium-backdrop" aria-hidden="true"><div class="podium-rays"></div></div>
+  <canvas id="confettiCanvas" aria-hidden="true"></canvas>
+  <div id="gameOverCard" class="podium-shell">
+    <button id="skipPodiumBtn" class="podium-skip" type="button" hidden>跳過動畫 ⏭</button>
+    <header class="podium-header">
+      <span class="podium-eyebrow">PODIUM CEREMONY</span>
+      <h2 id="gameOverHeading">🏆 頒獎典禮</h2>
+      <div id="gameOverWinner" class="podium-status">準備揭曉最終排名…</div>
+    </header>
+    <div id="podiumStage" class="podium-stage" aria-label="前三名頒獎台"></div>
+    <div id="podiumRunners" class="podium-runners" hidden aria-label="其他名次與稱號"></div>
+    <div class="podium-actions">
+      <button id="overAgainBtn" class="main" hidden>再玩一次 <svg class="icon"><use href="#i-arrow"/></svg></button>
+    </div>
+  </div>
+</div>
+<dialog id="rulesDialog" aria-labelledby="rulesTitle">
+  <button id="closeRulesBtn" class="icon-btn close-dialog" aria-label="關閉遊戲規則">×</button>
+  <span class="eyebrow">HOW TO PLAY</span><h2 id="rulesTitle">冒險指南</h2>
+  <p>輪流轉動轉盤，前進 1–3 步。最先繞完一圈、回到起點的玩家獲勝。</p>
+  <div id="rulesTiles"></div>
+  <p>每題限時 <span id="rulesSeconds"></span> 秒，答錯或逾時沒有額外步數。答對還有機會獲得獎勵卡！額外移動不會再次觸發格子。</p>
+  <div id="rulesCards"></div>
+  <p class="double-rules">雙倍衝刺卡：幸運格有一半機率抽到；下一個可行動回合開始時，可選擇使用或放棄此卡。使用時，轉盤與答題額外步數各乘以 2，例如轉盤 2 步、選擇題答對 3 步，共走（2＋3）×2＝10 步。轉盤加倍後的落點決定題目種類；答錯或逾時沒有答題額外步數。使用後的下一個自己的回合必須休息，免疫卡無法抵銷；若同時爆胎，兩者在同一次跳過時清除。尚未使用就遇到跳過回合時，卡片保留到下一個能行動的回合。</p>
+  <p class="rules-score-note">中央面板記錄答對題數與環遊進度；勝負由抵達終點的先後決定。</p>
+</dialog>
+<script src="config.js"></script>
+<script src="data/effects.js"></script>
+<script src="data/MCQ_list.js"></script>
+<script src="data/TOF_list.js"></script>
+<script src="sound.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
